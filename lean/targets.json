@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030739-4C12-PrescribedThreeQuarterCirculantsRealizeEveryEvenDiameter",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Dalfó, Fiol, and Reyes conjecture that for every positive even integer $k$, the digraph $TQ(N,1,b)$ specified below has sector diameter exactly $k$.\n\n- If $k=4s$ for an integer $s\\ge 1$, take $N=18s^2+11s+1$ and $b=18s^2+5s-1$.\n- If $k=4s+2$ for an integer $s\\ge 0$, take $N=18s^2+29s+11$ and $b=18s^2+23s+7$.\n\nEquivalently, every residue is reachable from $0$ within $k$ admissible steps and some residue is unreachable within $k-1$ admissible steps.",
+          "title": "Prescribed three-quarters circulant digraphs of every positive even sector diameter",
+          "value": "The proposed construction would give explicit large-order three-quarters circulant digraphs at every positive even sector diameter."
+        },
+        "zh": {
+          "statement": "Dalfó、Fiol 和 Reyes 猜想，对每个正偶数 $k$，下列指定的四分之三循环有向图 $TQ(N,1,b)$ 的扇区直径恰为 $k$。\n\n- 若 $k=4s$，其中 $s$ 为整数且 $s\\ge 1$，则取 $N=18s^2+11s+1$ 和 $b=18s^2+5s-1$。\n- 若 $k=4s+2$，其中 $s$ 为整数且 $s\\ge 0$，则取 $N=18s^2+29s+11$ 和 $b=18s^2+23s+7$。\n\n等价地，从 $0$ 出发，至多 $k$ 个允许步可以到达每个剩余类，且至少一个剩余类无法在至多 $k-1$ 个允许步内到达。",
+          "title": "达到每个正偶数扇区直径的指定四分之三循环有向图",
+          "value": "这一构造若成立，将给出一族大阶数四分之三循环有向图，覆盖所有正偶数扇区直径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "C. Dalfó",
+          "M. A. Fiol",
+          "M. A. Reyes"
+        ],
+        "locator": "Section 2, page 9, the existence assertion of Conjecture 2.3 through both parameter formulas.",
+        "path": "README.md",
+        "prior_credit": "Dalfó, Fiol, and Reyes proposed the two parameter families in Conjecture 2.3 and reported finite computations for them in Table 3.",
+        "revision": "4a806384da8d3fcab24c61a08d48710bcbd618a1",
+        "sha256": "fc622aed2e4cd2df728237552f75a6ddf0b8e19468aa7a78a2e57d33f5f9f4ab"
+      },
+      "state": "preparing",
+      "target_digest": "60cb212028835ea5ad8c18daf594ab2994a68f39cceab22d670f3f04d3771240"
+    }
+  }
 }
