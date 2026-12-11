@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first parameter value of each branch the orders and second steps are thirty and twenty-two, and eleven and seven, respectively.",
+      "clause": "admissible-steps",
+      "conclusion": "The added inequalities recover exactly the admissible representative and distinctness properties required of the given steps, while the same modulus defines the vertices.",
+      "definitions": "ZMod represents the integers modulo the prescribed order. The coefficient of the first step is one, and the second step is cast from its natural representative.",
+      "dependencies": "The paper gives degree two and the connectivity criterion in P1 and P2. The unit first step makes the greatest common divisor with the order and second step equal to one.",
+      "hypotheses": "The first step is fixed at one. The second is required to lie strictly between one and the order, giving distinct nonzero representatives.",
+      "nonvacuity": "In the first branch the order exceeds the second step by six times the parameter plus two. In the second it exceeds that step by six times the parameter plus four. The minimum steps are twenty-two and seven.",
+      "quantifiers": "The arc and vertex convention applies to every residue in each graph specified by the two universal parameter branches.",
+      "scope_and_credit": "The graph conventions come from Dalfó, Fiol, and Reyes, Section 2, pages three and four, and the prescribed unit step comes from their Conjecture 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At radius zero the only possible multiplicities are both zero. When one multiplicity vanishes, different allowed sign choices can represent the same point.",
+      "clause": "sector-ball",
+      "conclusion": "The existence of an allowed representation of length at most the radius is equivalent to the source minimum distance from zero being at most that radius.",
+      "definitions": "The first step is one, so the three expressions add both multiplicities with their respective steps or subtract exactly the first or exactly the second term. Equality in the residue ring gives the three congruences.",
+      "dependencies": "This definition uses natural addition and residue arithmetic in Mathlib. Pages four and five identify the three sectors and permit translation of the starting vertex to zero.",
+      "hypotheses": "The total multiplicity is at most the radius. Each sign choice applies to its whole term, so the formula takes a single allowed sector for a representation.",
+      "nonvacuity": "The zero residue has a length zero representation. The unit first step gives an allowed representation for every residue using a nonnegative least representative.",
+      "quantifiers": "For each residue and radius the ball predicate existentially quantifies two nonnegative multiplicities. Its disjunction permits any of the three displayed sector representations.",
+      "scope_and_credit": "The sign restriction and minimum come from Section 2, pages four and five of Dalfó, Fiol, and Reyes. The three-sector definition governs the construction in Conjecture 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first value gives diameter four, order thirty and second step twenty-two. The lower bound on the parameter excludes the zero diameter.",
+      "clause": "diameters-divisible-by-four",
+      "conclusion": "The Lean inputs are the first order and step polynomials in Conjecture 2.3 and four times the parameter for the exact diameter.",
+      "definitions": "The three arguments of the exact-diameter predicate are the order, the second step and the desired sector diameter in that order.",
+      "dependencies": "The branch uses the shared exact-diameter predicate. Expanding the common order formula at a multiple of four gives the first order polynomial printed in the source.",
+      "hypotheses": "The branch uses the unit first step and a parameter of at least one. The expression for the second step before the final subtraction is at least twenty-three.",
+      "nonvacuity": "The parameter value one satisfies the guard, both step representatives are admissible, and the modulus remains positive throughout the parameter range.",
+      "quantifiers": "The universal natural parameter with a lower bound of one enumerates every positive diameter divisible by four exactly once.",
+      "scope_and_credit": "This is the first parameter family in the existence sentence of Dalfó, Fiol, and Reyes, Conjecture 2.3 on page nine. Table 3 records finite instances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero parameter gives order eleven, first step one, second step seven and diameter two, as the first row of Table 3 records.",
+      "clause": "diameters-two-modulo-four",
+      "conclusion": "The two polynomials and the prescribed diameter are exactly the second parameter family in the existence sentence of Conjecture 2.3.",
+      "definitions": "The same exact-diameter predicate takes the second branch order, its second step and four times the parameter plus two.",
+      "dependencies": "The branch uses the same three-sector distance. Expanding the common order formula at four times the parameter plus two gives the printed second order polynomial.",
+      "hypotheses": "The natural parameter provides nonnegativity directly, and the first step again equals one. The order and second step have positive constant terms.",
+      "nonvacuity": "The zero parameter is in the domain. The order exceeds the second step by four at this boundary and by a positive amount throughout the branch.",
+      "quantifiers": "All natural parameters are allowed, enumerating every positive diameter congruent to two modulo four exactly once, including diameter two.",
+      "scope_and_credit": "This is the second parameter family in the existence sentence of Dalfó, Fiol, and Reyes, Conjecture 2.3 on page nine. Table 3 records finite instances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest three-sector balls compared for these branches have radii two and one, and four and three, respectively, for diameters two and four.",
+      "clause": "exact-sector-diameter",
+      "conclusion": "Full coverage bounds the diameter above by the specified value. The excluded residue has distance at least that value. Together the two obligations are equivalent to exact diameter.",
+      "definitions": "Translation invariance identifies the maximum over ordered vertex pairs with the maximum from zero. Distances are integer minimum lengths on the finite nonempty residue set.",
+      "dependencies": "The equivalence uses the paper’s distance and translation rule on pages four and five, plus discreteness and attainment of the finite maximum.",
+      "hypotheses": "Both branches give a positive diameter and positive order. The preceding radius is the ordinary arithmetic predecessor since both diameters are at least two.",
+      "nonvacuity": "The positive modulus gives a finite set containing zero, and the unit first step gives a finite distance to every residue. A maximum is therefore attained.",
+      "quantifiers": "For each prescribed graph every residue must lie in the radius of the claimed diameter, and there must exist a residue outside the preceding radius.",
+      "scope_and_credit": "The exact diameter is the construction asserted by Dalfó, Fiol, and Reyes on page nine. The sentence beginning Moreover poses a separate bound on all graphs of the same diameter.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d7c825e48d282c2323491ffc2322026e81fff2f21da9d120866b4274fb37dc34",
+  "repository": "lean4human/L4H-20261211-030739-4C12-PrescribedThreeQuarterCirculantsRealizeEveryEvenDiameter",
+  "reviewer_operation": "site-review-R8N-37ZNU_AS09g3aJ3qmrBeudKq6Kos_vq1dV2oQsY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two branch clauses cover every positive even diameter and retain all the prescribed parameters from the opening assertion of Conjecture 2.3. The other clauses account for generator admissibility, all three sector congruences, and both directions of the exact-diameter characterization. The common order formula expands to the two branch orders. The sentence beginning Moreover states the separate universal upper bound, which has its own source coordinate immediately after the construction.",
+  "source_digest": "fc622aed2e4cd2df728237552f75a6ddf0b8e19468aa7a78a2e57d33f5f9f4ab",
+  "target_id": "proposition"
+}

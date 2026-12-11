@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The vertices of $TQ(N,a,b)$ are the residues in $\\mathbb{Z}/N\\mathbb{Z}$. Each vertex $x$ has arcs to $x+a$ and $x+b$ for distinct step representatives $1\\le a,b\\le N-1$.",
+      "id": "admissible-steps",
+      "lean_fragment": "1 < b ∧ b < N ∧\n      (∀ z : ZMod N, inBall k z) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sector distance $d(x,y)$ is the minimum $m+n$ over nonnegative integers $m,n$ satisfying at least one of the three congruences\n$$\ny-x\\equiv ma+nb,\\qquad y-x\\equiv -ma+nb,\\qquad y-x\\equiv ma-nb\\pmod N.\n$$\nAll three congruences are modulo $N$.",
+      "id": "sector-ball",
+      "lean_fragment": "∃ m n : ℕ, m + n ≤ r ∧\n        (z = (m : ZMod N) + (n : ZMod N) * (b : ZMod N) ∨\n         z = -(m : ZMod N) + (n : ZMod N) * (b : ZMod N) ∨\n         z = (m : ZMod N) - (n : ZMod N) * (b : ZMod N))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $k=4s$ for an integer $s\\ge 1$, take $N=18s^2+11s+1$ and $b=18s^2+5s-1$.",
+      "id": "diameters-divisible-by-four",
+      "lean_fragment": "(∀ s : ℕ, 1 ≤ s →\n    hasExactSectorDiameter (18 * s ^ 2 + 11 * s + 1) (18 * s ^ 2 + 5 * s - 1) (4 * s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $k=4s+2$ for an integer $s\\ge 0$, take $N=18s^2+29s+11$ and $b=18s^2+23s+7$.",
+      "id": "diameters-two-modulo-four",
+      "lean_fragment": "(∀ s : ℕ,\n    hasExactSectorDiameter (18 * s ^ 2 + 29 * s + 11) (18 * s ^ 2 + 23 * s + 7) (4 * s + 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sector diameter is $\\max_{x,y\\in\\mathbb{Z}/N\\mathbb{Z}}d(x,y)=\\max_{z\\in\\mathbb{Z}/N\\mathbb{Z}}d(0,z)$.",
+      "id": "exact-sector-diameter",
+      "lean_fragment": "(∀ z : ZMod N, inBall k z) ∧\n      (∃ z : ZMod N, ¬ inBall (k - 1) z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a806384da8d3fcab24c61a08d48710bcbd618a1",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the two prescribed families with first step one, separated by whether the diameter is divisible by four or has remainder two. In each graph it asks for full coverage at the claimed radius and a residue missed at the preceding radius.",
+      "credit": "C. Dalfó, M. A. Fiol, and M. A. Reyes proposed the two families in the existence assertion of Conjecture 2.3 on page nine of A note on three-quarters circulant digraphs. Their 2026 preprint reports finite calculations in Table 3.",
+      "motivation": "The order and diameter problem asks how large a three-quarters circulant digraph can be at a fixed sector diameter. These constructions would give explicit lower bounds on the attainable order at every positive even sector diameter.",
+      "statement": "Dalfó, Fiol, and Reyes conjecture that for every positive even integer $k$, the digraph $TQ(N,1,b)$ specified below has sector diameter exactly $k$.\n\n- If $k=4s$ for an integer $s\\ge 1$, take $N=18s^2+11s+1$ and $b=18s^2+5s-1$.\n- If $k=4s+2$ for an integer $s\\ge 0$, take $N=18s^2+29s+11$ and $b=18s^2+23s+7$.\n\nEquivalently, every residue is reachable from $0$ within $k$ admissible steps and some residue is unreachable within $k-1$ admissible steps.",
+      "title": "Prescribed three-quarters circulant digraphs of every positive even sector diameter"
+    },
+    "zh": {
+      "contribution": "目标将第一步长为一的两族指定图形式化，分别涵盖直径被四整除和除以四余二的情形。每张图都须在指定半径覆盖所有剩余类，并在半径减一时至少漏掉一个剩余类。",
+      "credit": "C. Dalfó、M. A. Fiol 和 M. A. Reyes 在二〇二六年预印本《A note on three-quarters circulant digraphs》第九页的猜想二点三中提出这两族图，并在表三给出有限计算。",
+      "motivation": "阶数与直径问题研究扇区直径固定时四分之三循环有向图能够有多大。若所猜想的构造成立，每个正偶数扇区直径下的最大可达阶数都将有一个显式下界。",
+      "statement": "Dalfó、Fiol 和 Reyes 猜想，对每个正偶数 $k$，下列指定的四分之三循环有向图 $TQ(N,1,b)$ 的扇区直径恰为 $k$。\n\n- 若 $k=4s$，其中 $s$ 为整数且 $s\\ge 1$，则取 $N=18s^2+11s+1$ 和 $b=18s^2+5s-1$。\n- 若 $k=4s+2$，其中 $s$ 为整数且 $s\\ge 0$，则取 $N=18s^2+29s+11$ 和 $b=18s^2+23s+7$。\n\n等价地，从 $0$ 出发，至多 $k$ 个允许步可以到达每个剩余类，且至少一个剩余类无法在至多 $k-1$ 个允许步内到达。",
+      "title": "达到每个正偶数扇区直径的指定四分之三循环有向图"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030739-4C12-PrescribedThreeQuarterCirculantsRealizeEveryEvenDiameter",
+  "review_scope": {
+    "boundary_cases": "The least admissible parameter is one for the divisible-by-four branch and zero for the other branch. The corresponding diameters are four and two.",
+    "correspondence": {
+      "conclusion": "For every parameter in each branch the specified graph has exact sector diameter, expressed by universal coverage and an existential exclusion at consecutive radii.",
+      "correspondence": "The natural parameter domains enumerate the source diameters, the two polynomial triples are substituted directly, and integer distances identify the two ball conditions with exact diameter.",
+      "definitions": "Residue-ring equality gives the three congruences of Section 2 with first step one. Bounded total multiplicity defines membership in a sector ball.",
+      "hypotheses": "The positive even diameters are partitioned by their remainders upon division by four. Each parameter range makes the two prescribed steps distinct and admissible.",
+      "reviewer": "site-review-R8N-37ZNU_AS09g3aJ3qmrBeudKq6Kos_vq1dV2oQsY",
+      "scope": "The target covers the existence assertion through the second step formula. The final sentence of Conjecture 2.3 separately asserts optimality over all graphs with the same diameter.",
+      "source_statement": "The opening sentence and the two parameter formulas of Conjecture 2.3 on page nine prescribe a graph of each positive even sector diameter."
+    },
+    "dependencies": "The source definitions are in Section 2, pages three through five. The Lean proposition uses Mathlib natural arithmetic and residue rings. Table 3 supplies finite examples.",
+    "domains": "Parameters, radii and step multiplicities are natural numbers. The vertices are residues modulo the positive prescribed order. The positive even diameters start at two.",
+    "nonvacuity": "Each parameter domain contains its least value. The step inequalities are satisfied arithmetically and the first step generates the finite residue group, so every residue has a finite sector distance.",
+    "preparer": "site-publication-4a806384da8d3fcab24c61a08d48710bcbd618a1",
+    "reviewer": "site-review-R8N-37ZNU_AS09g3aJ3qmrBeudKq6Kos_vq1dV2oQsY",
+    "source_sha256": "fc622aed2e4cd2df728237552f75a6ddf0b8e19468aa7a78a2e57d33f5f9f4ab",
+    "target_digest": "60cb212028835ea5ad8c18daf594ab2994a68f39cceab22d670f3f04d3771240"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "C. Dalfó",
+      "M. A. Fiol",
+      "M. A. Reyes"
+    ],
+    "locator": "Section 2, page 9, the existence assertion of Conjecture 2.3 through both parameter formulas.",
+    "path": "README.md",
+    "prior_credit": "Dalfó, Fiol, and Reyes proposed the two parameter families in Conjecture 2.3 and reported finite computations for them in Table 3.",
+    "revision": "4a806384da8d3fcab24c61a08d48710bcbd618a1",
+    "sha256": "fc622aed2e4cd2df728237552f75a6ddf0b8e19468aa7a78a2e57d33f5f9f4ab"
+  },
+  "source_digest": "fc622aed2e4cd2df728237552f75a6ddf0b8e19468aa7a78a2e57d33f5f9f4ab",
+  "sources": {
+    "README.md": {
+      "sha256": "fc622aed2e4cd2df728237552f75a6ddf0b8e19468aa7a78a2e57d33f5f9f4ab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hasExactSectorDiameter (N b k : ℕ) : Prop :=\n    let inBall (r : ℕ) (z : ZMod N) : Prop :=\n      ∃ m n : ℕ, m + n ≤ r ∧\n        (z = (m : ZMod N) + (n : ZMod N) * (b : ZMod N) ∨\n         z = -(m : ZMod N) + (n : ZMod N) * (b : ZMod N) ∨\n         z = (m : ZMod N) - (n : ZMod N) * (b : ZMod N))\n    1 < b ∧ b < N ∧\n      (∀ z : ZMod N, inBall k z) ∧\n      (∃ z : ZMod N, ¬ inBall (k - 1) z)\n  (∀ s : ℕ, 1 ≤ s →\n    hasExactSectorDiameter (18 * s ^ 2 + 11 * s + 1) (18 * s ^ 2 + 5 * s - 1) (4 * s)) ∧\n  (∀ s : ℕ,\n    hasExactSectorDiameter (18 * s ^ 2 + 29 * s + 11) (18 * s ^ 2 + 23 * s + 7) (4 * s + 2))\n",
+    "state": "preparing",
+    "target_digest": "60cb212028835ea5ad8c18daf594ab2994a68f39cceab22d670f3f04d3771240"
+  },
+  "target_id": "proposition"
+}
